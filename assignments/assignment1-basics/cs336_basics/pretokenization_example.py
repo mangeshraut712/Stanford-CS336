@@ -26,10 +26,12 @@ def find_chunk_boundaries(
     chunk_boundaries[-1] = file_size
 
     mini_chunk_size = 4096  # Read ahead by 4k bytes at a time
+    overlap = len(split_special_token) - 1
 
     for bi in range(1, len(chunk_boundaries) - 1):
         initial_position = chunk_boundaries[bi]
         file.seek(initial_position)  # Start at boundary guess
+        tail = b""
         while True:
             mini_chunk = file.read(mini_chunk_size)  # Read a mini chunk
 
@@ -38,12 +40,14 @@ def find_chunk_boundaries(
                 chunk_boundaries[bi] = file_size
                 break
 
-            # Find the special token in the mini chunk
-            found_at = mini_chunk.find(split_special_token)
+            # Search across the read boundary without loading the whole corpus.
+            window = tail + mini_chunk
+            found_at = window.find(split_special_token)
             if found_at != -1:
-                chunk_boundaries[bi] = initial_position + found_at
+                chunk_boundaries[bi] = initial_position - len(tail) + found_at
                 break
-            initial_position += mini_chunk_size
+            tail = window[-overlap:] if overlap > 0 else b""
+            initial_position += len(mini_chunk)
 
     # Make sure all boundaries are unique, but might be fewer than desired_num_chunks
     return sorted(set(chunk_boundaries))
