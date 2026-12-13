@@ -287,7 +287,9 @@ class Tokenizer:
                 break
 
             newline_at = body.rfind("\n")
-            if newline_at != -1:
+            if newline_at != -1 and newline_at + 1 < len(body) and not body[newline_at + 1].isspace():
+                # A deferred special may become ordinary text. Keep the trailing
+                # whitespace together until we know whether it can merge.
                 emit = body[: newline_at + 1]
                 buffer = buffer[len(emit) :]
                 yield from self.encode(emit)

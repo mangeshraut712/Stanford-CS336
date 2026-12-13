@@ -29,3 +29,15 @@ def test_streaming_emits_the_shorter_match_if_the_prefix_never_completes():
         expected = tokenizer.encode("".join(chunks))
         assert 256 in expected and 257 not in expected
         assert list(tokenizer.encode_iterable(chunks)) == expected
+
+
+@pytest.mark.parametrize("suffix", [" no", "tail"])
+def test_deferred_special_preserves_whitespace_merge(suffix):
+    vocab = {index: bytes([index]) for index in range(256)}
+    vocab.update({256: b"<x>", 257: b" <x>tail", 258: b"\n "})
+    tokenizer = Tokenizer(vocab, merges=[(b"\n", b" ")], special_tokens=["<x>", " <x>tail"])
+    text = "before\n <x>" + suffix
+    expected = tokenizer.encode(text)
+    assert (258 in expected) == (suffix == " no")
+    for split in range(1, len(text)):
+        assert list(tokenizer.encode_iterable([text[:split], text[split:]])) == expected
