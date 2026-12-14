@@ -602,12 +602,12 @@
   </div>
   <div class="settings">
     <label>API
-      <input id="apiUrl" type="url" placeholder="http://hyperturing.stanford.edu:8000" />
+      <input id="apiUrl" type="url" autocomplete="off" placeholder="http://hyperturing.stanford.edu:8000" />
     </label>
     <label>Key
       <input id="apiKey" type="password" class="short" placeholder="8-char ID" autocomplete="off" title="Used for this page only. Not saved in the browser." />
     </label>
-    <button id="saveSettingsBtn">Save</button>
+    <button id="saveSettingsBtn">Apply</button>
     <button id="refreshBtn" class="primary">Refresh</button>
     <label><input type="checkbox" id="autoRefresh" checked /> Auto (10s)</label>
     <span class="last-updated" id="lastUpdated">never refreshed</span>
@@ -790,7 +790,7 @@ const LS = {
 const DEFAULT_URL = "http://hyperturing.stanford.edu:8000";
 
 const state = {
-  apiUrl: localStorage.getItem(LS.url) || DEFAULT_URL,
+  apiUrl: DEFAULT_URL,
   // The API key stays in memory for this page load. Do not persist it.
   apiKey: "",
   experiments: [],
@@ -1532,7 +1532,8 @@ function stopAutoRefresh() {
 
 // ---------- Init / event wiring ----------
 function init() {
-  // Older builds wrote the key here. Drop it so it does not sit in clear text.
+  // Clear legacy connection settings. Only display preferences persist.
+  localStorage.removeItem(LS.url);
   localStorage.removeItem(LS.key);
   $("apiUrl").value = state.apiUrl;
   $("apiKey").value = "";
@@ -1545,8 +1546,7 @@ function init() {
   $("saveSettingsBtn").addEventListener("click", () => {
     state.apiUrl = $("apiUrl").value.trim() || DEFAULT_URL;
     state.apiKey = $("apiKey").value.trim();
-    localStorage.setItem(LS.url, state.apiUrl);
-    toast("API URL saved. The key is kept for this page only.", "success", 2500);
+    toast("API URL and key applied for this page only.", "success", 2500);
     refresh();
   });
   $("refreshBtn").addEventListener("click", refresh);
@@ -1639,8 +1639,7 @@ function init() {
   if ($("autoRefresh").checked) startAutoRefresh();
 
   if (!state.apiKey) {
-    setConnection("Enter your API URL and 8-character key, then click Save. The key is not stored.");
-    toast("Set your API URL and 8-character key, then click Save. The key is not stored.", "info", 8000);
+    setConnection("Apply your API URL and 8-character key for this page only.");
   } else {
     refresh();
   }
