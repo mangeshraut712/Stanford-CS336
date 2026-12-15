@@ -268,6 +268,10 @@ class Tokenizer:
         """
         while buffer:
             earliest_index, earliest_token = self._find_earliest_special(buffer)
+            hold = _longest_special_prefix_suffix(buffer, self.special_tokens)
+            # A following chunk can complete an earlier or longer special token.
+            if hold and earliest_index is not None and len(buffer) - hold <= earliest_index:
+                earliest_index, earliest_token = None, None
             if earliest_token is not None and earliest_index == 0:
                 buffer = buffer[len(earliest_token) :]
                 yield self.bytes_to_id[earliest_token.encode("utf-8")]
@@ -278,13 +282,14 @@ class Tokenizer:
                 yield from self.encode(prefix)
                 continue
 
-            hold = _longest_special_prefix_suffix(buffer, self.special_tokens)
             body = buffer[:-hold] if hold else buffer
             if not body:
                 break
 
             newline_at = body.rfind("\n")
-            if newline_at != -1:
+            if newline_at != -1 and newline_at + 1 < len(body) and not body[newline_at + 1].isspace():
+                # A deferred special may become ordinary text. Keep the trailing
+                # whitespace together until we know whether it can merge.
                 emit = body[: newline_at + 1]
                 buffer = buffer[len(emit) :]
                 yield from self.encode(emit)
