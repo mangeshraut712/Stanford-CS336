@@ -17,7 +17,7 @@
 
 - `cs336_alignment/grpo.py` — full GRPO stack
 - `tests/adapters.py` — wired to staff tests
-- `cs336_alignment/modal_utils.py` — `SUNET_ID = "00000001"` for self-study Modal jobs
+- Optional vLLM/GPU and Modal examples removed; local unit-test environment retained.
 
 ## Not implemented (optional / enrolled)
 
