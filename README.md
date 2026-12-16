@@ -18,7 +18,7 @@ Five standalone [`uv`](https://docs.astral.sh/uv/) projects under [`assignments/
 | [2 — Systems](assignments/assignment2-systems/) | Flash attention, DDP, FSDP, sharded AdamW | CPU / gloo path on Mac | 10 pass, 4 skip |
 | [3 — Scaling](assignments/assignment3-scaling/) | IsoFLOPs, Chinchilla-style fits | Predicted **L ≈ 7.17**; curves below | 7/7 + artifacts |
 | [4 — Data](assignments/assignment4-data/) | Extract, LID, PII, classifiers, dedup | Required modules + tests | 21/21 |
-| [5 — Alignment](assignments/assignment5-alignment/) | GRPO, SFT packing, DPO, eval parsers | Required modules + tests | 26/26 |
+| [5 — Alignment](assignments/assignment5-alignment/) | GRPO, SFT packing, DPO, eval parsers | Required modules + tests | [Verified results](assignments/assignment5-alignment/PROJECT_STATUS.md#test-results) |
 
 ```bash
 bash scripts/verify_all.sh
