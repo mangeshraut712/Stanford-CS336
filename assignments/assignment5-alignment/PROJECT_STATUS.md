@@ -1,17 +1,20 @@
 # Assignment 5 — Project Status
 
 **Status:** Complete (self-study)  
-**Last verified:** 2026-06-28
+**Last verified:** 2026-12-16
 
 ## Test results
 
 | Suite | Result |
 |-------|--------|
-| `tests/test_grpo.py` | 19/19 pass |
 | `tests/test_data.py` | 2/2 pass |
-| `tests/test_metrics.py` | 4/4 pass |
 | `tests/test_dpo.py` | 1/1 pass |
-| **Total** | **26/26 pass** |
+| `tests/test_grpo.py` | 19/19 pass |
+| `tests/test_impl_correctness.py` | 8/8 pass |
+| `tests/test_metrics.py` | 6/6 pass |
+| **Total** | **36/36 pass** |
+
+Reproduce from this directory with `uv run --locked pytest -q tests --junitxml=results.xml`.
 
 ## Implemented
 
