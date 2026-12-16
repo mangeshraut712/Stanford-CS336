@@ -45,6 +45,7 @@ package = true
 python-preference = "managed"
 # Floors for transitive high/critical advisories (starlette, python-multipart).
 constraint-dependencies = [
+    "filelock>=4.3.0",
     "h2>=4.4.1",
     "idna>=3.15",
     "pydantic-settings>=2.14.2",
