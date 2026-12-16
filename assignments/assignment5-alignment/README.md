@@ -14,6 +14,13 @@ raise a GitHub issue or open a pull request with a fix.
 
 As in previous assignments, we use `uv` to manage dependencies.
 
+This self-study checkout supports the local unit-test environment and optional
+`plots` extra. The optional vLLM/GPU extra, its Modal launchers, local safety
+evaluation script and AlpacaEval configuration have been removed because their
+dependency constraints prevented installing patched setuptools. GPU rollouts
+and the corresponding handout examples are no longer supported by this checkout.
+The original course handouts are retained for reference.
+
 1. Install dependencies
 ```
 uv sync

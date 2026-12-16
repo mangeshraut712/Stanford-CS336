@@ -27,5 +27,5 @@ All **26** tests pass on Mac without GPU (19 GRPO + 7 supplement).
 
 ## Next steps (not run locally)
 
-- Modal job: GRPO on GSM8K with vLLM rollouts (`cs336_alignment/vllm_utils.py`, `drgrpo_grader.py`).
+- Historical plan: Modal GRPO jobs with vLLM rollouts. The optional GPU launchers are no longer included in this checkout.
 - SFT → DPO pipeline on Alpaca-style data for safety / instruction following.
