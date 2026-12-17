@@ -1,4 +1,4 @@
-# Stanford CS336 — Language Modeling from Scratch
+# Stanford CS336 · Language Modeling from Scratch
 
 Self-study implementations of **[Stanford CS336](https://cs336.stanford.edu/)** (Spring 2026): build a language model from tokenizer through alignment, with staff tests as the quality bar.
 
@@ -7,6 +7,8 @@ This is **course work**, not a shipping product. Implementations live in this re
 **Author:** [Mangesh Raut](https://github.com/mangeshraut712) · **Not enrolled for credit** — no Gradescope or leaderboard submissions.
 
 [Course](https://cs336.stanford.edu/) · [Lectures (2026)](https://github.com/stanford-cs336/lectures) · [Staff assignments](https://github.com/stanford-cs336) · [Layout](docs/LAYOUT.md) · [Purpose](docs/PURPOSE.md)
+
+[Study plan](docs/PURPOSE.md) · [Repository layout](docs/LAYOUT.md) · [First assignment](assignments/assignment1-basics)
 
 ## What’s inside
 

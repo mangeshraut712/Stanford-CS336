@@ -1,5 +1,7 @@
 # Docs
 
+[Study plan](PURPOSE.md) · [Repository layout](LAYOUT.md) · [First assignment](../assignments/assignment1-basics)
+
 Portfolio documentation for this CS336 self-study monorepo. Assignment handouts and per-assignment writeups stay under `assignments/`.
 
 | Doc | Contents |
