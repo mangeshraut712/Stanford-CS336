@@ -72,3 +72,5 @@ Original portfolio documentation in this repository is [MIT](LICENSE) (© 2026 M
 - [Lectures](https://github.com/stanford-cs336/lectures) — current offering
 - [Spring 2025 lectures](https://github.com/stanford-cs336/spring2025-lectures) — previous offering
 - [Staff assignment org](https://github.com/stanford-cs336)
+
+[Repository guide](REPOSITORY_GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Agent instructions](AGENTS.md)
