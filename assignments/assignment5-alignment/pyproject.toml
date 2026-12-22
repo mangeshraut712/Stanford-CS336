@@ -12,7 +12,7 @@ dependencies = [
     "pylatexenc>=2.10",
     # 2.13 clears the torch.jit.script advisory.
     "torch>=2.13.0",
-    "transformers>=5.16.1,<5.20",
+    "transformers>=5.25.0,<5.26",
     "typer>=0.15.4",
     "xopen>=2.0.2",
 ]
